@@ -46,3 +46,33 @@ export interface HistoryEntry {
   formData: SkuFormData;
   variant: VariantData;
 }
+
+export interface RentalItem {
+  id: string;
+  name: string;
+  sku: string;
+  category: string;
+  dailyRate: number;
+  totalQty: number;
+  availableQty: number;
+  notes: string;
+}
+
+export type RentalStatus = 'active' | 'returned' | 'overdue';
+
+export interface RentalAgreement {
+  id: string;
+  itemId: string;
+  itemName: string;
+  itemSku: string;
+  customerName: string;
+  customerContact: string;
+  quantity: number;
+  startDate: string;
+  endDate: string;
+  dailyRate: number;
+  totalCost: number;
+  status: RentalStatus;
+  returnedDate?: string;
+  notes: string;
+}
